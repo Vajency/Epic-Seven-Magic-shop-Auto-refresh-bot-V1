@@ -1,12 +1,3 @@
-"""Epic Seven Secret Shop refresh bot (Windows, Steam client, fullscreen).
-
-  python e7_shop_bot.py                open the app (asks for administrator)
-  python e7_shop_bot.py capture NAME   save one template image
-  python e7_shop_bot.py check          show what the bot sees (no clicking)
-  python e7_shop_bot.py run            start the bot
-Use the app: the typed commands below do not ask for administrator.
-Stop: press your stop key (default 1), or slam the mouse into the top-left corner of the screen.
-"""
 import colorsys
 import ctypes
 import json
@@ -51,7 +42,6 @@ class StopBot(Exception):
 
 
 def find_all(screen, template):
-    """Return [(center_x, center_y, score)], sorted top to bottom."""
     h, w = template.shape[:2]
     result = cv2.matchTemplate(screen, template, cv2.TM_CCOEFF_NORMED)
     ys, xs = np.where(result >= THRESHOLD)
@@ -75,7 +65,6 @@ def resize(template, scale):
 
 
 def best_match(screen, template):
-    """Closest match at any size from 50% to 200%: (score, scale, color_diff, x, y, w, h)."""
     best = (-1.0, 1.0, 255.0, 0, 0, 0, 0)
 
     def attempt(scale):
@@ -100,7 +89,6 @@ def best_match(screen, template):
 
 
 def calibrate(screen, templates):
-    """Use the Refresh button to work out whether the pictures need resizing."""
     score, scale, diff, x, y, w, h = best_match(screen, templates["refresh_button"])
     if score >= THRESHOLD and diff <= MAX_COLOR_DIFF:
         print(f"Found Refresh (match {score:.2f}, picture size {scale:.0%})")
@@ -120,7 +108,6 @@ def calibrate(screen, templates):
 
 
 def find_wanted(screen, templates):
-    """Items whose icon AND matching price button are on the same row."""
     found = []
     max_gap = screen.shape[0] * ROW_TOLERANCE
     for key in ITEMS:
@@ -134,7 +121,6 @@ def find_wanted(screen, templates):
 
 
 def find_template(name):
-    """Find NAME.png in templates/, next to the script, or in a folder next to it."""
     folders = [TEMPLATE_DIR, HERE] + sorted(d for d in HERE.iterdir() if d.is_dir())
     for folder in folders:
         for filename in (f"{name}.png", f"{name}.png.png"):
@@ -159,7 +145,6 @@ def load_templates():
 
 
 def grab_screen():
-    """Screenshot of the main monitor using Windows itself (no Pillow/pyscreeze)."""
     if sys.platform != "win32":
         raise RuntimeError("Screen capture only works on Windows")
     from ctypes import wintypes as wt
@@ -212,7 +197,6 @@ def grab_screen():
 
 
 def load_stop_key():
-    """Return (display name, Windows key codes). The default is 1, including numpad 1."""
     try:
         data = json.loads(SETTINGS_FILE.read_text())
         return str(data["stop_name"]), (int(data["stop_vk"]),)
@@ -281,7 +265,6 @@ class Desktop:
 
 
 def load_scroll():
-    """Drag start and end, as fractions of the screen."""
     try:
         data = json.loads(SCROLL_FILE.read_text())
         return data["start"], data["end"]
@@ -290,7 +273,6 @@ def load_scroll():
 
 
 def load_clicks():
-    """Where to click inside each price picture, as fractions of its size."""
     try:
         return json.loads(CLICKS_FILE.read_text())
     except (OSError, ValueError):
@@ -298,7 +280,6 @@ def load_clicks():
 
 
 def click_point(x, y, template, spot):
-    """Turn a match center plus a saved spot into screen coordinates."""
     h, w = template.shape[:2]
     return int(round(x + (spot[0] - 0.5) * w)), int(round(y + (spot[1] - 0.5) * h))
 
@@ -367,7 +348,6 @@ class Bot:
             self.device.sleep(0.25)
 
     def wait_for_confirm(self, key):
-        """Wait for the popup, and require THIS item's price to be the best match."""
         match = self.wait_for(f"{key}_confirm")
         self.device.sleep(0.3)
         screen = self.device.grab()
@@ -505,7 +485,6 @@ def set_scroll():
 
 
 def test_mouse():
-    """Moves the mouse in a square, then does one drag. Never clicks a button."""
     device = Desktop()
     countdown()
     w, h = device.gui.size()
@@ -552,7 +531,6 @@ def run():
 
 
 def ensure_admin():
-    """The game runs as administrator, so Windows drops clicks from normal programs."""
     if sys.platform != "win32" or ctypes.windll.shell32.IsUserAnAdmin():
         return
     exe = Path(sys.executable)
@@ -574,7 +552,6 @@ TITLE = "itu's bot #1"
 
 
 class LogWriter:
-    """Sends print() output to the app; the window is only touched by its own thread."""
     def __init__(self, messages):
         self.messages = messages
 
@@ -587,7 +564,6 @@ class LogWriter:
 
 
 class RoundButton:
-    """A button with rounded corners, drawn on a canvas."""
     def __init__(self, tk, parent, text, command, width, height, scale,
                  fill=SOFT, hover=SOFT_HOVER, color=TEXT, size=10,
                  border=BORDER, border_hover=BORDER_HOVER):
