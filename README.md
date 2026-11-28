@@ -1,6 +1,12 @@
-# Epic-Seven-Magic-shop-Auto-refresh-bot
-**imp: DO NOT MAKE THE REFRESHING SPEED TOO FAST, OR ELSE THE BOT MIGHT NOT BE ABLE TO RUN ITS SCAN TO PURCHASE THE ITEMS. PLEASE STICK TO SPEEDS YOU LIKE WHICH THE BOT CAN KEEP UP WITH!!.**
+itu's bot is a Secret Shop refresher for Epic Seven on PC. Open the shop, pick what you want, type how many skystones to spend, and hit START.
 
+It's built to be fast and to not miss. It refreshes, checks the whole list, buys your bookmarks and medals, and goes again, the same way every time. No guessing at the screen, no random skipped items.
 
-halo, it does what the name suggests. Automates on pc steam client !
-Ill work on this and make it better overtime, be sure to check in frequently for the updates :)
+It also looks way nicer than most of these tools. Dark blue window, a rainbow title and a little pixel cat that bounces around while it works.
+
+Works with Steam and STOVE
+Move your mouse and it pauses until you stop
+F8 stops it any time
+Counters for refreshes, bookmarks and medals
+
+The buying logic comes from nixieda's secret-shop-helper (MIT license). This version has a new look and a simpler window.
