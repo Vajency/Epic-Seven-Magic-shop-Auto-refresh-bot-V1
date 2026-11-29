@@ -1,4 +1,4 @@
-itu's bot is a Secret Shop refresher for Epic Seven on PC. Open the shop, pick what you want, type how many skystones to spend, and hit START.
+itu's bot is a Secret Shop refresher for Epic Seven on PC.
 
 It's built to be fast and to not miss. It refreshes, checks the whole list, buys your bookmarks and medals, and goes again, the same way every time. 
 
@@ -8,5 +8,3 @@ Works with Steam and STOVE
 Move your mouse and it pauses until you stop
 F8 stops it any time
 Counters for refreshes, bookmarks and medals
-
-The buying logic comes from nixieda's secret-shop-helper (MIT license). This version has a new look and a simpler window.
