@@ -1,3 +1,7 @@
+!! JOIN THE DISCORD FOR APP UPDATES !! 
+
+https://discord.gg/YVpwkxTVw
+
 itu's bot is a Secret Shop refresher for Epic Seven on PC.
 
 Added cute cat gui
