@@ -122,15 +122,16 @@ class App(tk.Tk):
         return texto.format(**kw) if kw else texto
 
     def idioma_bot(self):
-        idiomas.definir("pt" if self.lg == "pt" else "en")
+        idiomas.definir(self.lg if self.lg in idiomas.IDIOMAS else "en")
 
     # ---------------------------------------------------------------- layout
     def montar(self):
         for w in self.winfo_children():
             w.destroy()
-        pad = dict(padx=16)
+
+        # Header: keep the original pixel cat and dark-blue visual identity.
         topo = tk.Frame(self, bg=BG)
-        topo.pack(fill="x", pady=(16, 8), **pad)
+        topo.pack(fill="x", padx=16, pady=(12, 8))
         self.gato = tk.Label(topo, image=self.gatos[0] if self.gatos else "", bg=BG)
         if self.gatos:
             self.gato.pack(side="left")
@@ -139,57 +140,87 @@ class App(tk.Tk):
         tk.Label(tx, text="itu's bot", bg=BG, fg=TEXT, font=("Segoe UI", 18, "bold")).pack(anchor="w")
         tk.Label(tx, text=self.s("tag"), bg=BG, fg=MUTED, font=FONT).pack(anchor="w")
 
-        caixa = tk.Frame(self, bg=PANEL)
-        caixa.pack(fill="x", pady=6, **pad)
-        tk.Label(caixa, text=self.s("buy"), bg=PANEL, fg=MUTED, font=("Segoe UI", 9, "bold")).pack(anchor="w", padx=12, pady=(10, 4))
+        # Two balanced columns make the window compact and almost square.
+        content = tk.Frame(self, bg=BG)
+        content.pack(fill="both", expand=True, padx=14, pady=4)
+        content.columnconfigure(0, weight=11, uniform="columns")
+        content.columnconfigure(1, weight=10, uniform="columns")
+        left = tk.Frame(content, bg=PANEL)
+        right = tk.Frame(content, bg=PANEL)
+        left.grid(row=0, column=0, sticky="nsew", padx=(0, 5))
+        right.grid(row=0, column=1, sticky="nsew", padx=(5, 0))
+
+        tk.Label(left, text=self.s("buy"), bg=PANEL, fg=MUTED,
+                 font=("Segoe UI", 9, "bold")).pack(anchor="w", padx=12, pady=(10, 5))
         for item in bot.ITENS:
-            tk.Checkbutton(caixa, text=self.s(item.chave), variable=self.marcados[item],
-                           indicatoron=False, anchor="w", padx=12, bg=FIELD, fg=MUTED, selectcolor=ACCENT,
-                           activebackground=ACCENT_HI, activeforeground="white", relief="flat", bd=0, font=FONT_B,
-                           cursor="hand2", pady=7).pack(fill="x", padx=12, pady=2)
-        linha = tk.Frame(caixa, bg=PANEL)
-        linha.pack(fill="x", padx=12, pady=(10, 2))
+            tk.Checkbutton(left, text=self.s(item.chave), variable=self.marcados[item],
+                           indicatoron=False, anchor="w", padx=10, bg=FIELD, fg=MUTED,
+                           selectcolor=ACCENT, activebackground=ACCENT_HI,
+                           activeforeground="white", relief="flat", bd=0, font=FONT_B,
+                           cursor="hand2", pady=7).pack(fill="x", padx=10, pady=3)
+
+        linha = tk.Frame(left, bg=PANEL)
+        linha.pack(fill="x", padx=12, pady=(12, 3))
         tk.Label(linha, text=self.s("stones"), bg=PANEL, fg=TEXT, font=FONT).pack(side="left")
-        tk.Entry(linha, textvariable=self.pedras, width=8, justify="center", bg=FIELD, fg=GOLD, insertbackground=GOLD,
-                 relief="flat", font=FONT_B, highlightthickness=1, highlightbackground="#1e3260",
+        tk.Entry(linha, textvariable=self.pedras, width=8, justify="center", bg=FIELD,
+                 fg=GOLD, insertbackground=GOLD, relief="flat", font=FONT_B,
+                 highlightthickness=1, highlightbackground="#1e3260",
                  highlightcolor=ACCENT).pack(side="right", ipady=4)
-        self.nota = tk.Label(caixa, text="", bg=PANEL, fg=MUTED, font=("Segoe UI", 9), anchor="w", wraplength=340, justify="left")
-        self.nota.pack(fill="x", padx=12, pady=(0, 12))
+        self.nota = tk.Label(left, text="", bg=PANEL, fg=MUTED, font=("Segoe UI", 8),
+                             anchor="w", wraplength=230, justify="left")
+        self.nota.pack(fill="x", padx=12, pady=(2, 12))
 
-        stats = tk.Frame(self, bg=PANEL)
-        stats.pack(fill="x", pady=6, **pad)
+        tk.Label(right, text=self.s("refreshes"),
+                 bg=PANEL, fg=MUTED, font=("Segoe UI", 9, "bold")).pack(anchor="w", padx=12, pady=(10, 4))
+        stats = tk.Frame(right, bg=PANEL)
+        stats.pack(fill="x", padx=8, pady=(0, 4))
         self.valor = {}
-        for i, (chave, nome) in enumerate((("ren", "refreshes"), ("ped", "sky"), ("marca", "marca"), ("medalha", "medalha"))):
-            c = tk.Frame(stats, bg=PANEL)
-            c.grid(row=0, column=i, sticky="nsew", padx=8, pady=10)
-            stats.columnconfigure(i, weight=1)
-            self.valor[chave] = tk.Label(c, text="0", bg=PANEL, fg=GOLD, font=("Segoe UI", 15, "bold"))
-            self.valor[chave].pack()
-            tk.Label(c, text=self.s(nome), bg=PANEL, fg=MUTED, font=("Segoe UI", 8)).pack()
-        self.ouro = tk.Label(stats, text="", bg=PANEL, fg=MUTED, font=("Segoe UI", 9))
-        self.ouro.grid(row=1, column=0, columnspan=4, pady=(0, 8))
+        for i, (chave, nome) in enumerate((("ren", "refreshes"), ("ped", "sky"),
+                                            ("marca", "marca"), ("medalha", "medalha"))):
+            c = tk.Frame(stats, bg=FIELD)
+            c.grid(row=i // 2, column=i % 2, sticky="nsew", padx=3, pady=3)
+            stats.columnconfigure(i % 2, weight=1)
+            self.valor[chave] = tk.Label(c, text="0", bg=FIELD, fg=GOLD,
+                                         font=("Segoe UI", 15, "bold"))
+            self.valor[chave].pack(pady=(7, 0))
+            tk.Label(c, text=self.s(nome), bg=FIELD, fg=MUTED,
+                     font=("Segoe UI", 8)).pack(pady=(0, 7))
+        self.ouro = tk.Label(right, text="", bg=PANEL, fg=MUTED, font=("Segoe UI", 8))
+        self.ouro.pack(pady=(2, 8))
 
-        bt = tk.Frame(self, bg=BG)
-        bt.pack(fill="x", pady=6, **pad)
-        self.b_iniciar = botao(bt, self.s("start"), self.iniciar, ACCENT, ACCENT_HI)
+        tk.Label(right, text=self.s("lang"), bg=PANEL, fg=MUTED,
+                 font=("Segoe UI", 9, "bold")).pack(anchor="w", padx=12, pady=(5, 3))
+        self.language_button = botao(
+            right, f"{dict(LANGS)[self.lg]}  ▾",
+            lambda: self.escolher_idioma(False), FIELD, ACCENT, anchor="w"
+        )
+        self.language_button.pack(fill="x", padx=10, pady=(0, 8))
+
+        links = tk.Frame(right, bg=PANEL)
+        links.pack(fill="x", padx=12, pady=(0, 8))
+        for chave, url in (("discord", DISCORD_URL), ("youtube", YOUTUBE_URL)):
+            tk.Label(links, text=self.s(chave), bg=PANEL, fg=MUTED,
+                     font=("Segoe UI", 8)).pack(anchor="w")
+            link(links, url, bg=PANEL).pack(anchor="w", pady=(0, 4))
+
+        controls = tk.Frame(self, bg=BG)
+        controls.pack(fill="x", padx=14, pady=(8, 3))
+        self.b_iniciar = botao(controls, self.s("start"), self.iniciar, ACCENT, ACCENT_HI)
         self.b_iniciar.pack(side="left", expand=True, fill="x", padx=(0, 4))
         if self.rodando:
             self.b_iniciar.config(state="disabled")
-        botao(bt, self.s("stop"), self.parar, "#1e2f55", "#2a4177").pack(side="left", expand=True, fill="x", padx=(4, 0))
+        botao(controls, self.s("stop"), self.parar, "#1e2f55", "#2a4177").pack(
+            side="left", expand=True, fill="x", padx=(4, 0))
 
-        self.status = tk.Label(self, text="", bg=BG, fg=MUTED, font=FONT, wraplength=340, justify="left", anchor="w")
-        self.status.pack(fill="x", pady=(8, 4), **pad)
+        self.status = tk.Label(self, text="", bg=BG, fg=MUTED, font=("Segoe UI", 9),
+                               wraplength=560, justify="left", anchor="w")
+        self.status.pack(fill="x", padx=16, pady=(4, 2))
+        tk.Label(self, text=self.s("join"), bg=BG, fg=GOLD,
+                 font=("Segoe UI", 8, "bold"), wraplength=560,
+                 justify="left").pack(anchor="w", padx=16, pady=(2, 2))
+        tk.Label(self, text=self.s("credit"), bg=BG, fg="#4a5d85",
+                 font=("Segoe UI", 8)).pack(pady=(2, 8))
 
-        links = tk.Frame(self, bg=BG)
-        links.pack(fill="x", pady=(6, 0), **pad)
-        for chave, url in (("discord", DISCORD_URL), ("youtube", YOUTUBE_URL)):
-            tk.Label(links, text=self.s(chave), bg=BG, fg=MUTED, font=("Segoe UI", 8)).pack(anchor="w")
-            link(links, url, bg=BG).pack(anchor="w", pady=(0, 4))
-        tk.Label(links, text="important: " + self.s("join"), bg=BG, fg=GOLD, font=("Segoe UI", 9, "bold"),
-                 wraplength=340, justify="left").pack(anchor="w", pady=(2, 6))
-        botao(self, f"{self.s('lang')}: {dict(LANGS)[self.lg]}", lambda: self.escolher_idioma(False), "#1e2f55", "#2a4177").pack(
-            fill="x", padx=16, pady=(0, 6))
-        tk.Label(self, text=self.s("credit"), bg=BG, fg="#4a5d85", font=("Segoe UI", 8)).pack(pady=(0, 12))
         self.escrever(self.s("ready"))
         self.legenda()
 
@@ -223,10 +254,42 @@ class App(tk.Tk):
 
     def escolher_idioma(self, primeira):
         j = self.janela(not primeira)
-        tk.Label(j, text=T[self.lg]["pick_lang"] if not primeira else "choose your language", bg=PANEL, fg=TEXT,
-                 font=FONT_B).pack(padx=24, pady=(18, 10))
+        tk.Label(j, text=self.s("pick_lang"), bg=PANEL, fg=TEXT,
+                 font=FONT_B).pack(padx=18, pady=(16, 8))
 
-        def escolher(codigo):
+        busca = tk.Entry(j, bg=FIELD, fg=TEXT, insertbackground=TEXT,
+                         relief="flat", font=FONT, highlightthickness=1,
+                         highlightbackground="#1e3260", highlightcolor=ACCENT)
+        busca.pack(fill="x", padx=18, pady=(0, 8), ipady=7)
+        lista = tk.Listbox(j, bg=FIELD, fg=TEXT, selectbackground=ACCENT,
+                           selectforeground="white", relief="flat", bd=0,
+                           font=FONT, height=11, activestyle="none",
+                           exportselection=False)
+        lista.pack(side="left", fill="both", expand=True)
+        scroll = tk.Scrollbar(j, orient="vertical", command=lista.yview)
+        scroll.pack(side="right", fill="y", padx=(0, 18), pady=(0, 12))
+        lista.configure(yscrollcommand=scroll.set)
+        lista.pack_configure(padx=(18, 0), pady=(0, 12))
+
+        visibles = []
+
+        def rellenar(*_):
+            query = busca.get().casefold().strip()
+            visibles.clear()
+            lista.delete(0, "end")
+            for codigo, nombre in LANGS:
+                if query in nombre.casefold() or query in codigo.casefold():
+                    visibles.append((codigo, nombre))
+                    lista.insert("end", nombre)
+            if visibles:
+                lista.selection_clear(0, "end")
+                lista.selection_set(0)
+
+        def elegir(_event=None):
+            seleccion = lista.curselection()
+            if not seleccion:
+                return
+            codigo = visibles[seleccion[0]][0]
             self.lg = codigo
             self.idioma_bot()
             self.primeira = False
@@ -234,13 +297,18 @@ class App(tk.Tk):
             j.destroy()
             self.montar()
             self.update_idletasks()
+            self.posicionar()
             if primeira:
                 self.after(200, self.popup_discord)
 
-        for codigo, nome in LANGS:
-            botao(j, nome, lambda c=codigo: escolher(c), FIELD, ACCENT, width=22).pack(padx=24, pady=3)
-        tk.Frame(j, bg=PANEL, height=14).pack()
+        busca.bind("<KeyRelease>", rellenar)
+        lista.bind("<Double-Button-1>", elegir)
+        lista.bind("<Return>", elegir)
+        busca.bind("<Return>", lambda _e: (lista.focus_set(), elegir()))
+        rellenar()
+        j.geometry("300x360")
         self.centrar(j)
+        busca.focus_set()
 
     def popup_discord(self):
         j = self.janela(True)
