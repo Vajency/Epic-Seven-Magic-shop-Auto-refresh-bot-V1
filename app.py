@@ -215,7 +215,7 @@ class App(tk.Tk):
         self.status = tk.Label(self, text="", bg=BG, fg=MUTED, font=("Segoe UI", 9),
                                wraplength=560, justify="left", anchor="w")
         self.status.pack(fill="x", padx=16, pady=(4, 2))
-        tk.Label(self, text="important: " + self.s("join"), bg=BG, fg=GOLD,
+        tk.Label(self, text=self.s("join"), bg=BG, fg=GOLD,
                  font=("Segoe UI", 8, "bold"), wraplength=560,
                  justify="left").pack(anchor="w", padx=16, pady=(2, 2))
         tk.Label(self, text=self.s("credit"), bg=BG, fg="#4a5d85",
@@ -265,7 +265,11 @@ class App(tk.Tk):
                            selectforeground="white", relief="flat", bd=0,
                            font=FONT, height=11, activestyle="none",
                            exportselection=False)
-        lista.pack(fill="both", expand=True, padx=18, pady=(0, 12))
+        lista.pack(side="left", fill="both", expand=True)
+        scroll = tk.Scrollbar(j, orient="vertical", command=lista.yview)
+        scroll.pack(side="right", fill="y", padx=(0, 18), pady=(0, 12))
+        lista.configure(yscrollcommand=scroll.set)
+        lista.pack_configure(padx=(18, 0), pady=(0, 12))
 
         visibles = []
 
