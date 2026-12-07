@@ -122,7 +122,7 @@ class App(tk.Tk):
         return texto.format(**kw) if kw else texto
 
     def idioma_bot(self):
-        idiomas.definir("pt" if self.lg == "pt" else "en")
+        idiomas.definir(self.lg if self.lg in idiomas.IDIOMAS else "en")
 
     # ---------------------------------------------------------------- layout
     def montar(self):
@@ -170,7 +170,7 @@ class App(tk.Tk):
                              anchor="w", wraplength=230, justify="left")
         self.nota.pack(fill="x", padx=12, pady=(2, 12))
 
-        tk.Label(right, text=self.s("progress") if "progress" in T[self.lg] else self.s("refreshes"),
+        tk.Label(right, text=self.s("refreshes"),
                  bg=PANEL, fg=MUTED, font=("Segoe UI", 9, "bold")).pack(anchor="w", padx=12, pady=(10, 4))
         stats = tk.Frame(right, bg=PANEL)
         stats.pack(fill="x", padx=8, pady=(0, 4))
