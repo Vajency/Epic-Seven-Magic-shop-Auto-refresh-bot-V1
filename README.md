@@ -1,6 +1,6 @@
 # itu's bot (pc)
 
-PC version of itu's bot — a small pixel-cat window that sits next to Epic Seven, refreshes the Secret Shop and buys Covenant Bookmarks and Mystic Medals (Friendship Points optional).
+PC version of itu's bot a small pixel-cat window that sits next to Epic Seven, refreshes the Secret Shop and buys Covenant Bookmarks and Mystic Medals (Friendship Points optional).
 
 Built on nixieda's [secret-shop-helper](https://github.com/nixieda/secret-shop-helper) (MIT). The bot logic is nixieda's, unchanged. The window, translations and new features are mine.
 
