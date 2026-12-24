@@ -23,6 +23,7 @@ NOME_TRAVA = "ItusBotWindow"
 DISCORD_URL = "https://discord.gg/EpUtBnFBbg"
 YOUTUBE_URL = "https://www.youtube.com/@baloneybalobal"
 WEBSITE_URL = "https://vajency.github.io"
+TWITCH_URL = "https://www.twitch.tv/vajenc"
 SEGUNDOS_POR_RENOVACAO = 4  # measured by the original author in the real game
 
 BG, PANEL, FIELD = "#0a1328", "#111f3d", "#08101f"
@@ -183,7 +184,7 @@ class App(tk.Tk):
 
         links = tk.Frame(self, bg=BG)
         links.pack(fill="x", pady=(6, 0), **pad)
-        for rotulo, url in ((self.s("discord"), DISCORD_URL), (self.s("youtube"), YOUTUBE_URL), ("website", WEBSITE_URL)):
+        for rotulo, url in ((self.s("discord"), DISCORD_URL), (self.s("youtube"), YOUTUBE_URL), ("website", WEBSITE_URL), ("twitch", TWITCH_URL)):
             tk.Label(links, text=rotulo, bg=BG, fg=MUTED, font=("Segoe UI", 8)).pack(anchor="w")
             link(links, url, bg=BG).pack(anchor="w", pady=(0, 4))
         tk.Label(links, text="important: " + self.s("join"), bg=BG, fg=GOLD, font=("Segoe UI", 9, "bold"),
