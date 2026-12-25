@@ -1,4 +1,4 @@
-**get it from the website, its easier:** https://itugacha.github.io/pc-macro/ (one click download, no github account needed, always the newest version)download, no github account needed, always the newest version)
+**get it from the website, its easier:** https://itugacha.github.io/pc-macro/ (one click download, no github account needed, always the newest version)
 
 # itu's bot (pc)
 
