@@ -1,3 +1,5 @@
+**get it from the website, its easier:** https://vajency.github.io/pc-macro/ (one click download, no github account needed, always the newest version)
+
 # itu's bot (pc)
 
 PC version of itu's bot a small pixel-cat window that sits next to Epic Seven, refreshes the Secret Shop and buys Covenant Bookmarks and Mystic Medals (Friendship Points optional).
